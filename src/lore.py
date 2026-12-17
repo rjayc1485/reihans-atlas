@@ -6,6 +6,7 @@ import solve
 N=896
 def use(name):
     import importlib; globals().update({k:v for k,v in vars(importlib.import_module(name)).items() if not k.startswith('__')})
+import travel
 WORLD=False; TS=1
 def draw(me=None):
     '''One continent. WORLD=True leaves out the frame, title, legend, boats and margin notes.'''
@@ -120,8 +121,9 @@ def draw(me=None):
         if len(seg)>1: c.w=2; c.dash(0,*seg[0],*seg[-1],ZL,5,3); c.w=1; res+=[(x-4,y-4,x+4,y+4) for x,y in seg]
     print('roads',log)
     for t,k,u,v,z in SITES: x,y=S(u,v); res.append((x-8*TS,y-8*TS,x+8*TS,y+8*TS))
+    LBL={}
     for t,k,u,v,z in SITES:
-        x,y=S(u,v); c.w=2; icon(c,0,k,x,y,7.5*TS); c.w=1; a,b=(LABPOS[z] if z in LABPOS else place(res,x,y,t,10*TS,8*TS)); res.append((a-3,b-8*TS,a+tw(t,8.2*TS)+3,b+8*TS)); c.text(0,a,b,t,10*TS,DUN if k=='d' else BLK if k=='l' else KIND['p'],'l',wide=8.2*TS,f=SQ); where[z]=(x,y,20*TS,20*TS)
+        x,y=S(u,v); c.w=2; icon(c,0,k,x,y,7.5*TS); c.w=1; a,b=(LABPOS[z] if z in LABPOS else place(res,x,y,t,10*TS,8*TS)); LBL[z]=(a,b); res.append((a-3,b-8*TS,a+tw(t,8.2*TS)+3,b+8*TS)); c.text(0,a,b,t,10*TS,DUN if k=='d' else BLK if k=='l' else KIND['p'],'l',wide=8.2*TS,f=SQ); where[z]=(x,y,20*TS,20*TS)
     [where.__setitem__(k_,where[v_]) for k_,v_ in ALIAS.items()]
     for t,u,v in NAMES: x,y=S(u,v); c.text(0,x,y,t,8.4,(40,95,170) if any(k_ in t for k_ in('Deep','Lake','Elizerain','Wayunder')) else (70,50,35) if 1 else (40,95,170),wide=7,f=SQ); res.append((x-tw(t,7)/2,y-6,x+tw(t,7)/2,y+6))
     for t,x,y,col,z in () if WORLD else NOTES:
@@ -131,6 +133,30 @@ def draw(me=None):
     for (x,y),(X,Y),T_ in () if WORLD else BOATS:
         c.w=2; c.dash(0,x,y,X,Y,BLUE,8,5); c.w=1
         for t,a,b in T_: c.text(0,a,b,t,9.5,BLUE,'l',wide=7.4,f=SQ); res.append((a-2,b-6,a+tw(t,7.4)+2,b+6))
+    MK={}
+    if 1:      # teleport and loadout marks beside the names, wherever there is room; the world map has room for loadouts only
+        ext={}
+        for z in LAND: T=wrap(Z[z][0].replace('The ',''),9); w=max(tw(t,T9) for t in T); h=len(T)*16.2*TS; x,y=LX[z]; ext[z]=(x-w/2,y-h/2,x+w/2,y+h/2)
+        for n,v in CITIES.items():
+            for d in v[4]: ext[d[0]]=cityb[n]
+        for t,k,u,v,z in SITES: x,y=S(u,v); a,b=LBL[z]; ext[z]=(min(x-8*TS,a),min(y-8*TS,b-6*TS),max(x+8*TS,a+tw(t,8.2*TS)),max(y+8*TS,b+6*TS))
+        RB={z:(x-w/2,y-h/2,x+w/2,y+h/2) for z,(x,y,w,h) in where.items() if z}
+        for z in LAND: T=wrap(Z[z][0].replace('The ',''),9); w=max(tw(t,T9) for t in T); h=(len(T)*16-4)*TS; x,y=LX[z]; RB[z]=(x-w/2,y-h/2,x+w/2,y+h/2)
+        for t,k,u,v,z in SITES: RB[z]=ext[z]
+        cells={d[0]:n for n,v in CITIES.items() for d in v[4] if len(v[4])>1}; todo=[([z],e_) for z,e_ in ext.items() if z not in cells]+[([d[0] for d in v[4]],cityb[n]) for n,v in CITIES.items() if len(v[4])>1]
+        for zs,(x0,y0,x1,y1) in todo:      # a city with several zones gets one set of marks
+            z=zs[0]; K_=[k for k in ('S' if WORLD else 'SWDP') if any(travel.at(q,k) for q in zs)]
+            if not K_: continue
+            n=len(K_); s=5.6*TS; st=14.5*TS; w=n*st; best=None
+            own=next((q_ for q_ in res if abs(q_[0]-x0)<6*TS and abs(q_[2]-x1)<6*TS and abs(q_[1]-y0)<6*TS and abs(q_[3]-y1)<6*TS),None)
+            P_=9 if WORLD else 6; oth=[(a-P_,b-P_,u+P_,v+P_) for q,(a,b,u,v) in RB.items() if (q not in zs or len(zs)>1) and RB[q]!=(RB.get(z) if len(zs)==1 else 0)]; om=[(a-P_+1,b-P_+1,u+P_-1,v+P_-1) for q,(a,b,u,v) in MK.items()]
+            X,Y=(x0+x1)/2,(y0+y1)/2; q=w/2+3*TS; C_=[(X,y1+9*TS),(X,y0-9*TS),(x1+q,Y),(x0-q,Y)]+[(X+dx*TS,yy_) for yy_ in(y1+10*TS,y0-10*TS) for dx in(-22,22,-38,38)]+[(x1+q+3*TS,y0+14*TS),(x0-q-3*TS,y0+14*TS),(x1+q+3*TS,y1-14*TS),(x0-q-3*TS,y1-14*TS),(x1+q,y0+7*TS),(x1+q,y1-5*TS),(x0-q,y0+7*TS),(x0-q,y1-5*TS)]
+            for j,(x,y) in enumerate(C_):
+                bx=(x-w/2,y-7*TS,x+w/2,y+7*TS); un=(min(x0,bx[0]),min(y0,bx[1]),max(x1,bx[2]),max(y1,bx[3])); cost=sum(hit(bx,q_)>0 for q_ in res if q_[:2]!=(x0-3,y0-3) and q_!=own)*10+6*sum(hit(bx,q_)>0 for q_ in oth)+6*sum(hit(un,q_)>0 for q_ in om)+j*.1+(0 if z=='airplane' else 4 if dm[int(min(max(y,0),N-1)),int(min(max(x,0),N-1))]<12 or z in names and lab[int(min(max(y,0),N-1)),int(min(max(x,0),N-1))]!=names.index(z) else 0)
+                if best is None or cost<best[0]: best=(cost,x,y,bx)
+            _,x,y,bx=best; res.append(bx); MK[z if len(zs)==1 else 'city '+z]=bx
+            if best[0]>=10: print('crowded',z,round(best[0],1))
+            for i,k in enumerate(K_): travel.shield(c,x,y,s*.95,plain=True) if WORLD else travel.mark(c,k,x-w/2+st*(i+.5),y,s)
     # terrain, denser in the wild country between zones
     r=random.Random(9); out=[]; cnt=collections.Counter()
     for _ in range(14000):
@@ -145,15 +171,21 @@ def draw(me=None):
         out.append((x,y)); cnt[key]+=1; icon(c,0,k,x,y,s)
     c.boxes={z:(x,y,w+8,h+8) for z,(x,y,w,h) in where.items() if z}
     for z in LAND: T=wrap(Z[z][0].replace('The ',''),9); c.boxes[z]=(*LX[z],max(tw(t,T9) for t in T)+14,len(T)*16*TS+10)
+    for z,(a,b,u,v) in RB.items():      # the red box takes in the name, the icon and the marks, and nothing else
+        if z in MK: m=MK[z]; a,b,u,v=min(a,m[0]),min(b,m[1]),max(u,m[2]),max(v,m[3])
+        c.boxes[z]=((a+u)/2,(b+v)/2,u-a+5*TS,v-b+5*TS)
     if WORLD: return c,set(c.boxes)
     c.text(0,24,32,TITLE,24,BLK,'l',wide=20)
     yl=842
-    for i,(k,t) in enumerate([e_ for e_ in (('city','City'),('d','Dungeon'),('l','Landmark'),('p','Plane'),('z','Zone line')) if e_[0] not in 'lp' or e_[0] in {q_[1] for q_ in SITES}]):
+    for i,(k,t) in enumerate([e_ for e_ in (('city','City'),('d','Dungeon'),('l','Landmark'),('p','Plane'),('z','Zone line'),('s','Translocator')) if e_[0] not in 'lp' or e_[0] in {q_[1] for q_ in SITES}]):
         x=34+(i%3)*128; y=yl+(i//3)*24; c.w=2
         if k=='city': c.box(0,x,y,18,12,CITY)
         elif k=='z': c.box(0,x,y,7,7,ZL)
+        elif k=='s': c.dash(0,x-10,y,x+10,y,BLUE,8,4)
         else: icon(c,0,k,x,y,6.5)
         c.w=1; c.text(0,x+16,y,t,10,BLK,'l',wide=8.2,f=SQ)
+    for i,k in enumerate([k for k in 'SWDP' if any(travel.at(z,k) for z in c.boxes)]): x=(432,552,662,772)[i+(0 if any(travel.at(z,'S') for z in c.boxes) else 1)]; travel.mark(c,k,x,866,6.5); c.text(0,x+14,866,travel.NAME[k]+(' port' if k!='S' else ''),10,BLK,'l',wide=8.2,f=SQ)
+    if FLY: FLY(c)
     if me: c.w=3; c.box(1,*c.boxes[me],RED)
     return c,set(where)|set(LAND)
 if __name__=='__main__':

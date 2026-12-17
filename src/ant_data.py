@@ -13,7 +13,7 @@ CITIES={ # name: u,v,width,height, districts [(zone,label,x0,x1)] as fractions o
 'Rivervale':(.598,.328,78,28,[('rivervale','',0,1)]),'Highpass':(.574,.418,72,46,[('highpass','Hold',0,.5),('highkeep','Keep',.5,1)]),'Neriak':(.908,.308,96,50,[('neriaka','Foreign',0,.36),('neriakb','Comm.',.36,.68),('neriakc','Third',.68,1)]),
 'Freeport':(.905,.44,96,50,[('freportw','West',0,.34),('freportn','North',.34,.67),('freporte','East',.67,1)]),'Oggok':(.515,.757,64,28,[('oggok','',0,1)]),'New Sebilis':(.858,.566,66,36,[('newsebexp','',0,1)]),'Grobb':(.83,.925,64,30,[('grobb','',0,1)])}
 SITES=[('Permafrost','d',.366,.15,'permafrost'),('Blackburrow','d',.278,.285,'blackburrow'),('Aqueducts','d',.205,.555,'qcat'),('Splitpaw','d',.318,.598,'paw'),('The Arena','l',.265,.645,'arena'),('Cazic-Thule','d',.50,.872,'cazicthule'),('Plane of Fear','p',.345,.80,'fearplane'),
-('Guk','d',.815,.80,'guktop'),('Plane of Hate','p',.70,.675,'hateplane'),('Plane of Sky','p',1.005,.478,'airplane'),('Befallen','d',.645,.545,'befallen'),('Runnyeye','d',.465,.25,'runnyeye'),
+('Guk','d',.815,.80,'guktop'),('Plane of Hate','p',.70,.675,'hateplane'),('Plane of Sky','p',1.005,0.4925,'airplane'),('Befallen','d',.645,.545,'befallen'),('Runnyeye','d',.465,.25,'runnyeye'),
 ('Nektropos','d',.63,.222,'nektropos'),('Sol B','d',.785,.188,'soldungb'),('Sol A','d',.835,.188,'soldunga'),('Temple of Ro','l',.79,.146,'soltemple'),('Najena','d',.905,.228,'najena')]
 RIVERS=[[(.335,.215),(.335,.30),(.345,.385),(.44,.40),(.438,.46),(.445,.515),(.53,.535)],[(.445,.515),(.34,.518),(.22,.525),(.168,.532)],[(.61,.445),(.585,.49),(.53,.535),(.555,.60),(.55,.68),(.575,.77),(.565,.885)],[(.214,.662),(.245,.70),(.30,.71)]]
 NAMES=[]   # only places that are zones in the game get a label
@@ -21,10 +21,11 @@ COASTS=[COASTP]+[_A(p) for p in ([(975,95),(1010,85),(1060,110),(1065,138),(1030
 TITLE='Antonica'; STACK={'Qeynos'}; SEED=17
 LABOFF={'lakenerius':14,'southkarana':5,'everfrost':8,'lakerathe':15,'lavastorm':-30,'nro':2}
 WATERS=[(.545,.165,26,20,3),(.665,.292,28,13,5),(.335,.695,46,15,8)]
-BOATS=[((S(.117,.455)),(16,S(0,.50)[1]),[('To Odus',16,S(0,.50)[1]+14)]),(S(.965,.425),(882,S(0,.40)[1]),[('To Faydwer',806,S(0,.385)[1])]),(S(.86,.655),(882,S(0,.675)[1]),[('To Timorous',800,S(0,.70)[1])])]
+BOATS=[((S(.117,.455)),(16,S(0,.50)[1]),[('To Freeport /',16,S(0,.50)[1]+14),("Erud's Crossing",16,S(0,.50)[1]+27)]),(S(.965,.425),(882,S(0,.40)[1]),[('Qeynos /',826,398),('Ocean',826,410),('of Tears',826,422)]),(S(.86,.655),(882,S(0,.675)[1]),[('To Timorous',800,S(0,.70)[1])])]
 def WILD(x,y):
     u,v=(x-X0)/SX,(y-Y0)/SY
     return 'mt' if v<.40 or (.36<u<.62 and v<.75) or (u<.45 and .60<v<.67) else 'hill' if u<.5 else 'dune'
 CRATERS=[]; ALIAS={'gukbottom':'guktop','nektrunder':'nektropos'}
-GATES={'New Sebilis':'w',('Freeport','nro'):(.12,1)}; LABPOS={'blackburrow':(S(.278,0)[0]-46,S(0,.285)[1]-15),'arena':(S(.265,0)[0]-46,S(0,.645)[1]-15),'airplane':(788,S(0,.508)[1]),'soldungb':(S(.785,0)[0]-52,S(0,.188)[1])}; NOTES=[]
+GATES={'New Sebilis':'w',('Freeport','nro'):(.12,1)}; LABPOS={'blackburrow':(S(.278,0)[0]-46,S(0,.285)[1]-15),'arena':(S(.265,0)[0]-46,S(0,.645)[1]-15),'airplane':(788,S(0,.508)[1]+12),'soldungb':(S(.785,0)[0]-52,S(0,.188)[1])}; NOTES=[]
 LABX={'nro':-38}; EXTRA=[('nro','newsebexp')]
+FLY=None

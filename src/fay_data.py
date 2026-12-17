@@ -18,3 +18,4 @@ def WILD(x,y):
     X,Y=(x-66)/.595+150,(y-85)/.76+30
     return 'mt' if X>1180 and Y>380 or (400<X<600 and 250<Y<430) else 'hill' if 600<X<1000 and 300<Y<600 or X<400 else 'grass'
 EXTRA=[]
+FLY=None

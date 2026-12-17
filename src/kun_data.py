@@ -15,7 +15,20 @@ LABOFF={'skyfire':-22,'overthere':37,'warslikswood':-12,'fieldofbone':10,'emeral
 LABX={'frontiermtns':18,'dreadlands':-70,'trakanon':13,'firiona':20,'skyfire':-12}
 WATERS=[(446,405,74,56,6),(722,575,15,58,4),(770,262,14,20,3)]
 GATES={('Cabilis','warslikswood'):(.2,0),('Cabilis','fieldofbone'):(.75,0),('Cabilis','lakeofillomen'):(0,.5),('Cabilis','swampofnohope'):(.75,1)}; LABPOS={'veksar':(417,372)}
-NOTES=[('Timorous Deep',712,92,(0,0,255),'timorous'),("Veeshan's Peak also",24,128,(130,0,130),None),('exits to East Freeport',24,143,(130,0,130),None)]
+NOTES=[('Timorous Deep',712,92,(0,0,255),'timorous'),("Veeshan's Peak also",24,690,(130,0,130),None),('exits to East Freeport',24,705,(130,0,130),None)]
 BOATS=[((702,60),(882,44),[('To Butcherblock',765,32)]),((586,42),(420,24),[('To Oasis',420,44)]),((642,98),(640,158),[])]
 def WILD(x,y): return 'mt' if x<300 or x>700 else 'hill'
 EXTRA=[]
+def highway(c,dx=0,dy=0):
+    """Miragul's Highway: plan of the portal room, laid out as the exits are in the game's own Timorous Deep map."""
+    import travel; from lib import BLK,SQ; col=travel.COL['M']; x0,y0,x1,y1=dx+22,dy+56,dx+364,dy+163
+    c.w=1; c.box(0,(x0+x1)/2,(y0+y1)/2,x1-x0,y1-y0,col);
+    t=lambda s,x,y,h=8.4,al='c',k=BLK: c.text(0,x+dx,y+dy,s,h,k,al if al=='l' else 'm',wide=h*.86,f=SQ)
+    mk=lambda x,y: travel.mark(c,'M',x+dx,y+dy,3.8)
+    W=lambda s,h=8.4:(len(s)*5.6-1.6)*h*.86/6
+    t("Miragul's Highway",30,69,10.5,'l',col); t('One-way portals, under southwest Timorous Deep',30,84,7.4,'l')
+    L,R,T,B=116,270,105,139; c.w=2; c.box(0,dx+(L+R)/2,dy+(T+B)/2,R-L,B-T,(90,90,90)); c.w=1
+    for X,n,s in zip((134,193,248),('Grobb','Oggok','Erudin'),('Cabilis','Freeport','Halas')): mk(X,T+7); mk(X,B-7); t(n,X,T-8); t(s,X,B+10)
+    for y,w,e in zip((T+3,T+17,T+31),('Rivervale',"Ak'Anon",'Kaladim'),('Neriak','Faydark','Felwithe')): t(w,L-5-W(w),y,al='l'); t(e,R+6,y,al='l'); mk(L+8,y if y==T+17 else y+(3 if y<T+17 else -3)); mk(R-8,y if y==T+17 else y+(3 if y<T+17 else -3))
+def FLY(c):
+    import travel; highway(c); c.dash(0,364,96,543,88,travel.COL['M'],5,4); travel.mark(c,'M',552,89,7)

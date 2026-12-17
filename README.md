@@ -30,9 +30,9 @@ The previews are the same drawings as the map files, shown on a paper background
 
 ### The world
 
-`World Map` shows all four continents at their true relative sizes, with the sea routes between them.
+`World Map` shows all four continents at their true relative sizes, with the translocator routes between them.
 
-![World map showing Antonica, Odus, Faydwer and Kunark with the sea routes between them](previews/world-map.png)
+![World map showing Antonica, Odus, Faydwer and Kunark with the translocator routes between them](previews/world-map.png)
 
 ### Always know where you are
 
@@ -56,7 +56,7 @@ Zones, walled cities, dungeons, planes and zone lines for each continent.
 
 ### Zone connections
 
-Clean charts for planning a route: which zone leads to which, and where you need a boat, portal or click. In game, the zones next to yours are outlined in red too.
+Clean charts for planning a route: which zone leads to which, and where you need a translocator, portal or click. In game, the zones next to yours are outlined in red too.
 
 **`Zone Connections - Antonica`**
 
@@ -70,9 +70,28 @@ Clean charts for planning a route: which zone leads to which, and where you need
 |---|---|
 | ![Chart of how Faydwer's zones connect](previews/faydwer-connections.png) | ![Chart of how Odus's zones connect](previews/odus-connections.png) |
 
+### Teleports, translocators and loadouts
+
+![What's new in 0.10.0: teleport marks, loadout shields, Miragul's Highway and translocator routes](previews/whats-new.png)
+
+The continent and zone connection maps mark where you can teleport:
+
+| Mark | Means |
+|---|---|
+| Blue star | Wizard spell, including evacuations |
+| Green ring | Druid spell, including evacuations |
+| Orange flask | Alchemy potion |
+| Purple portal | Miragul's Highway |
+
+A **teal shield** means you can swap loadouts in that zone. It is on every map, including the World Map: at the top left of the zone connection cards, and beside the zone or city elsewhere. These are the starting cities, the newbie areas next to them, and the Arena.
+
+**Translocators** stand at the docks and have taken over from the old ships. Their routes are the blue dashed lines. Butcherblock has two: the northern one goes to Ocean of Tears and the southern one to Timorous Deep. Field of Bone's can drop you with the elves or the ogres in Timorous Deep.
+
+**Miragul's Highway** is a hidden room of one-way portals under southwest Timorous Deep, with exits to twelve cities and zones. The Kunark maps show its layout, and the zone connection maps mark every place it leads to.
+
 ## Install
 
-1. Download `Reihans-Atlas-0.9.0.zip` from the [latest release](../../releases/latest).
+1. Download `Reihans-Atlas-0.10.0.zip` from the [latest release](../../releases/latest).
 2. Extract it into the `maps` folder inside your EverQuest Legends folder, usually:
    ```
    C:\Users\Public\Daybreak Game Company\Installed Games\EverQuest Legends\maps
@@ -80,7 +99,7 @@ Clean charts for planning a route: which zone leads to which, and where you need
    The nine map folders should sit directly inside `maps`, not inside another folder.
 3. In game, press **M** and pick a map from the drop-down at the upper left.
 
-The full set takes about 650 MB once extracted. The game's own map files are never changed. To remove the atlas, delete its nine folders.
+The full set takes about 740 MB once extracted. The game's own map files are never changed. To remove the atlas, delete its nine folders.
 
 ## Good to know
 
@@ -90,7 +109,7 @@ The full set takes about 650 MB once extracted. The game's own map files are nev
 
 ## How the maps are made
 
-The maps are drawn by the Python scripts in `src`. Zone links and exit positions are read from the game's own map files. Coastlines and the rough placement of zones follow the published EverQuest continent maps, redrawn as simple lines. No files from other map packs are included.
+The maps are drawn by the Python scripts in `src`. Zone links and exit positions are read from the game's own map files. Teleport destinations come mainly from the [EverQuest Legends Wiki](https://eqlwiki.com). Coastlines and the rough placement of zones follow the published EverQuest continent maps, redrawn as simple lines. No files from other map packs are included.
 
 To build them yourself you need Python 3 with `numpy`, `scipy` and `opencv-python`, and an EverQuest Legends install:
 

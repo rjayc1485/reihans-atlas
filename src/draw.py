@@ -75,8 +75,8 @@ od={k:g(*v) for k,v in {'erudsxing':(4,.6),'erudnext':(2.6,.6),'erudnint':(1.2,.
 A|=graph('odus','Odus','Zone connections · not to scale',od,132,46,15,{'erudsxing':'to South Qeynos','hole':'one-way portal to Neriak Third Gate'})
 g=grid(0,0,66,82,109,73)
 ku={k:g(*v) for k,v in {'veeshan':(0,0),'skyfire':(1,0),'overthere':(3,1),'charasis':(3,0),'burningwood':(1,3),'chardok':(0,3),'frontiermtns':(3,3),'lakeofillomen':(4,3),'veksar':(3.15,4.1),
-'warslikswood':(5,2),'dalnir':(5,1),'droga':(2,1.4),'nurga':(1.75,2.25),'dreadlands':(2,5),'karnor':(1,5),'firiona':(4,5),'cabeast':(5,3.5),'fieldofbone':(6,3),'kurn':(7.06,2.95),'kaesora':(7.06,2.05),
-'emeraldjungle':(6.9,5),'citymist':(7.06,3.85),'swampofnohope':(5.5,5),'trakanon':(6.5,6.3),'sebilis':(5.3,6.3),'timorous':(6.4,.6)}.items()}
+'warslikswood':(5,2),'dalnir':(5,1),'droga':(2,1.4),'nurga':(1.75,2.25),'dreadlands':(2.2,5),'karnor':(1,5),'firiona':(4,5),'cabeast':(5,3.25),'fieldofbone':(6,2.65),'kurn':(7.06,3.2),'kaesora':(7.06,2.5),
+'emeraldjungle':(6.9,5),'citymist':(7.06,3.92),'swampofnohope':(5.5,5),'trakanon':(6.5,6.3),'sebilis':(5.3,6.3),'timorous':(6.4,1.15)}.items()}
 A|=graph('kunark','Kunark','Zone connections · not to scale',ku,94,38,12.5,{'timorous':'to Faydwer, Oasis','veeshan':'exit to Freeport'})
 print('missing from all maps:',set(Z)-A)
 shown=[p for p in R if any(p[0] in q and p[1] in q for q in(ant,fay,od,ku))]

@@ -17,3 +17,4 @@ def WILD(x,y):
     return 'grass' if Y<354 and X<705 else 'dune' if X>700 else 'hill'
 LABX={}
 EXTRA=[]
+FLY=None

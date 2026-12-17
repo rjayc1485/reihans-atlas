@@ -9,7 +9,7 @@ def draw(view,W,me=None,crop=None):
     L,boxes,hh,extra=SHEETS[view]; x0,y0,x1,y1=crop or (0,0,896,hh); k=W/(x1-x0); H=round(k*(y1-y0))
     I=np.full((H,W,3),PAPER[::-1],np.uint8); T=sum((L[i] for i in sorted(L)),[])
     if me:
-        x,y,a,b=boxes[me]; a+=3; b+=3; P=[(x-a/2,y-b/2),(x+a/2,y-b/2),(x+a/2,y+b/2),(x-a/2,y+b/2)]
+        x,y,a,b=boxes[me]; a+=1.8; b+=1.8; P=[(x-a/2,y-b/2),(x+a/2,y-b/2),(x+a/2,y+b/2),(x-a/2,y+b/2)]
         T=T+[(*p,*q,RED,3) for p,q in zip(P,P[1:]+P[:1])]
     for x,y,u,v,c,w in T:
         cv2.line(I,*[(int(((a-x0)*k)*16),int(((b-y0)*k)*16)) for a,b in((x,y),(u,v))],tuple(int(t) for t in c[::-1]),max(1,round(k*(.55+.45*w))),cv2.LINE_AA,4)
