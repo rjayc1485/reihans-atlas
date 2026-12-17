@@ -4,7 +4,7 @@ World, continent and zone connection maps for **EverQuest Legends**, shown insid
 
 **[Download](../../releases/latest)** · [Maps](#the-maps) · [Install](#install) · [Who is Reihan?](#who-is-reihan)
 
-![World map showing Antonica, Odus, Faydwer and Kunark with the sea routes between them](previews/world-map.png)
+![Reihan's Atlas: the world map beside close-ups of the red box, a zone connection chart and the Faydwer, Kunark and Odus maps](previews/showcase.png)
 
 ## Who is Reihan?
 
@@ -27,6 +27,12 @@ So this project picks up where his shop leaves off. **Reihan's Atlas is the set 
 Nine maps, each its own entry in the map window's drop-down. Click any picture to see it full size.
 
 The previews are the same drawings as the map files, shown on a paper background. In game they appear on your map window's own background.
+
+### The world
+
+`World Map` shows all four continents at their true relative sizes, with the sea routes between them.
+
+![World map showing Antonica, Odus, Faydwer and Kunark with the sea routes between them](previews/world-map.png)
 
 ### Always know where you are
 
