@@ -2,27 +2,71 @@
 
 World, continent and zone connection maps for **EverQuest Legends**, shown inside the game's own map window.
 
-![World map](previews/world-map.png)
+**[Download](../../releases/latest)** · [Maps](#the-maps) · [Install](#install) · [Who is Reihan?](#who-is-reihan)
 
-Named for Reihan Wilhemson, the cartographer of Erudin, who guarantees the accuracy of his maps but only ever has bags for sale.
+![World map showing Antonica, Odus, Faydwer and Kunark with the sea routes between them](previews/world-map.png)
 
-## What you get
+## Who is Reihan?
 
-Nine maps, each its own entry in the map window's drop-down:
+In the marble city of Erudin, next door to BlueHawk's, there is a small cartography shop called Reihan's Travel Shop. Its owner, **Reihan Wilhemson**, is known as a master artist whose maps are beautiful and much in demand. He says he has walked every place he has drawn, and he guarantees that his maps are accurate.
 
-| Map | Shows |
+There is just one problem. He doesn't sell any.
+
+Step up to his counter and you will find backpacks, belt pouches, boxes, bottles, a quiver and a cask. Everything a traveler could want for the road, except a map of where it goes. The finest cartographer in Norrath has spent all these years selling bags.
+
+He is in the right city for the job. Erudin was founded by Erud, who called knowledge "the greatest quest of all," and its people are scholars first and everything else second. If anyone was going to chart the whole world and insist on getting it right, it would be someone from Erudin.
+
+So this project picks up where his shop leaves off. **Reihan's Atlas is the set of maps he always said he had.**
+
+**Visit him:** he is in Erudin, around `-906, -88`. Buy a bag. He has waited a long time for this.
+
+<sub>The shop, its owner and his guarantee come from EverQuest's own guide, <a href="https://www.everquest.com/news/imported-eq-enus-51010">On the Town of: Erudin</a>. His location and stock are from the <a href="https://eqlwiki.com/Reihan_Wilhemson">EverQuest Legends Wiki</a>. The idea that these are his missing maps is ours.</sub>
+
+## The maps
+
+Nine maps, each its own entry in the map window's drop-down. Click any picture to see it full size.
+
+The previews are the same drawings as the map files, shown on a paper background. In game they appear on your map window's own background.
+
+### Always know where you are
+
+A **red box** marks the zone you are in, and it moves when you zone. Here it follows a walk from West Freeport through East Commonlands and North Ro to New Sebilis:
+
+![Four close-ups of the Antonica map with the red box moving from West Freeport to East Commonlands, North Ro and New Sebilis](previews/red-box.png)
+
+Every map opens from any of the 106 zones, so you can look up Kunark while standing in Qeynos.
+
+### Continents
+
+Zones, walled cities, dungeons, planes and zone lines for each continent.
+
+| `World Map - Antonica` | `World Map - Faydwer` |
 |---|---|
-| `World Map` | Antonica, Faydwer, Kunark and Odus at their true relative sizes, with sea routes |
-| `World Map - Antonica`, `- Faydwer`, `- Kunark`, `- Odus` | One continent each: zones, walled cities, dungeons and zone lines |
-| `Zone Connections - Antonica`, `- Faydwer`, `- Kunark`, `- Odus` | A clean chart of which zones connect |
+| ![Map of Antonica](previews/antonica.png) | ![Map of Faydwer](previews/faydwer.png) |
 
-- A **red box** marks the zone you are in. It moves when you zone.
-- Every map opens from any of the 106 zones, so you can look up Kunark while standing in Qeynos.
-- The game's own map files are never changed.
+| `World Map - Kunark` | `World Map - Odus` |
+|---|---|
+| ![Map of Kunark](previews/kunark.png) | ![Map of Odus](previews/odus.png) |
+
+### Zone connections
+
+Clean charts for planning a route: which zone leads to which, and where you need a boat, portal or click. In game, the zones next to yours are outlined in red too.
+
+**`Zone Connections - Antonica`**
+
+![Chart of how Antonica's zones connect](previews/antonica-connections.png)
+
+**`Zone Connections - Kunark`**
+
+![Chart of how Kunark's zones connect](previews/kunark-connections.png)
+
+| `Zone Connections - Faydwer` | `Zone Connections - Odus` |
+|---|---|
+| ![Chart of how Faydwer's zones connect](previews/faydwer-connections.png) | ![Chart of how Odus's zones connect](previews/odus-connections.png) |
 
 ## Install
 
-1. Download `Reihans-Atlas-0.9.0.zip` from the [latest release](../../releases).
+1. Download `Reihans-Atlas-0.9.0.zip` from the [latest release](../../releases/latest).
 2. Extract it into the `maps` folder inside your EverQuest Legends folder, usually:
    ```
    C:\Users\Public\Daybreak Game Company\Installed Games\EverQuest Legends\maps
@@ -30,27 +74,13 @@ Nine maps, each its own entry in the map window's drop-down:
    The nine map folders should sit directly inside `maps`, not inside another folder.
 3. In game, press **M** and pick a map from the drop-down at the upper left.
 
-The full set takes about 650 MB once extracted.
-
-**To remove it,** delete those nine folders.
+The full set takes about 650 MB once extracted. The game's own map files are never changed. To remove the atlas, delete its nine folders.
 
 ## Good to know
 
 - **Ignore the game's arrow on these maps.** It follows your position inside the zone, not on the chart.
 - **Zoom in for small names.** The game limits how far you can zoom out, so the world map is dense at full view.
-- **This is a beta.** Not every zone has been checked in game. If a map is slow, faded or wrong, please open an issue with the map name, the zone and a screenshot.
-
-## Previews
-
-| Antonica | Faydwer |
-|---|---|
-| ![Antonica](previews/antonica.png) | ![Faydwer](previews/faydwer.png) |
-
-| Kunark | Odus |
-|---|---|
-| ![Kunark](previews/kunark.png) | ![Odus](previews/odus.png) |
-
-![Antonica zone connections](previews/antonica-connections.png)
+- **This is a beta.** Not every zone has been checked in game. Reihan guarantees his maps, so if one is slow, faded or wrong, please [open an issue](../../issues) with the map name, the zone and a screenshot.
 
 ## How the maps are made
 
@@ -63,7 +93,7 @@ set EQL_MAPS=C:\path\to\EverQuest Legends\maps
 python src/pack.py
 ```
 
-The zip is written to the current folder.
+The zip is written to the current folder. `python src/previews.py previews` redraws the pictures on this page.
 
 ## License
 
